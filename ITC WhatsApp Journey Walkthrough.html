@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITC Master Chef | WhatsApp Journey Walkthrough</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#222c25;--muted:#5b675f;--paper:#f5f5ef;--white:#fff;--line:#dce2d9;--gold:#e9bd3e;--pale:#fbf2d2;--green:#075e54;--light:#d9fdd3;--dark:#26332a}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9b750d;outline-offset:3px}
+header{background:var(--dark);color:#fff} .header,.wrap{max-width:1180px;margin:auto;padding-left:26px;padding-right:26px}.header{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}.logo{border:1px solid #e4c25d;color:#f5d876;border-radius:10px;font-weight:800;padding:10px;font-size:13px}.brand b{font-size:19px;display:block}.brand small{color:#d0d9ce;font-size:12px}.tag{border:1px solid #8d9b8e;border-radius:30px;font-size:11px;padding:5px 10px;white-space:nowrap}
+.wrap{padding-top:25px;padding-bottom:35px}.eyebrow{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:1.5px;color:#75601f}
+h1{font-size:clamp(27px,4vw,42px);letter-spacing:-1.8px;line-height:1.12;margin:5px 0 8px}h2{font-size:22px;letter-spacing:-.6px;margin:0 0 7px}h3{font-size:16px;margin:0 0 5px}p{margin:0 0 12px}.muted{color:var(--muted)}.intro{max-width:800px}
+nav{display:flex;gap:5px;background:#e6eae2;padding:5px;border-radius:13px;margin:20px 0;flex-wrap:wrap}
+nav button{border:0;background:transparent;color:#425048;font-size:14px;font-weight:650;padding:9px 15px;border-radius:9px}
+nav button[aria-selected="true"]{background:white;color:var(--green);box-shadow:0 1px 4px #243a2425}
+[hidden]{display:none!important}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:15px}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);gap:18px;align-items:start}
+.flow-top{background:var(--dark);color:white;text-align:center;border-radius:11px;padding:13px;font-weight:750}
+.flow-top small{display:block;color:#d5ded5;font-weight:450;font-size:12px}.arrow{text-align:center;font-size:22px;color:#667769;line-height:1.4}
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.node{border:1px solid #d4c58f;background:var(--pale);color:var(--ink);border-radius:12px;padding:12px;text-align:left;min-height:100px}
+.node b{display:block;font-size:15px;margin-bottom:4px}.node small{display:block;color:#5c5844;font-size:12px;line-height:1.4}.node.active{border:2px solid #ae7f09;background:#f9e5a0;padding:11px}
+.flow-bottom{background:#e6eee5;border-radius:10px;text-align:center;padding:11px;font-weight:650;font-size:13px}
+.detail{border-left:4px solid var(--gold);background:#fffaf0;padding:13px 15px;border-radius:0 10px 10px 0;margin-top:14px}.detail p:last-child{margin-bottom:0}
+.rule{border-top:1px solid var(--line);margin:16px 0}.list{padding-left:19px;margin:8px 0}.list li{margin:5px 0}
+.pill{display:inline-block;border-radius:30px;background:#e9f3e9;color:#225d3b;padding:4px 9px;font-size:11px;font-weight:750}
+.phone{max-width:380px;margin:auto;border:7px solid #26332a;border-radius:31px;overflow:hidden;background:#e9e3d5;box-shadow:0 8px 22px #26332a24;display:flex;flex-direction:column;height:565px}
+.phonehead{background:var(--green);color:white;padding:13px;display:flex;gap:10px;align-items:center}.avatar{width:38px;height:38px;display:grid;place-items:center;background:#f1d481;color:#29362a;font-weight:800;border-radius:50%;font-size:12px}.phonehead small{display:block;font-size:11px;color:#d6eee5}
+.chat{overflow:auto;flex:1;padding:12px;background-color:#e9e3d5;background-image:radial-gradient(#c6bead66 1px,transparent 1px);background-size:17px 17px}
+.bubble{background:white;border-radius:4px 11px 11px 11px;width:fit-content;max-width:94%;padding:9px 11px;margin:0 0 9px;font-size:13px;white-space:pre-line;box-shadow:0 1px 2px #0002;overflow-wrap:anywhere}
+.bubble.out{background:var(--light);margin-left:auto;border-radius:11px 4px 11px 11px}
+.chatchoices{display:flex;flex-direction:column;gap:5px;margin:0 0 10px}.chatchoices button{border:1px solid #b8cec0;background:#fff;color:#086b54;border-radius:8px;padding:8px 9px;font-size:13px;text-align:left;font-weight:650}
+.phonefoot{background:#f2f4f0;padding:8px;display:flex;gap:6px}.phonefoot input{min-width:0;flex:1;border:0;border-radius:20px;padding:8px 12px;background:white;font-size:13px}.phonefoot button,.primary{border:0;background:var(--green);color:#fff;border-radius:9px;font-weight:700;padding:9px 13px}
+.phonefoot button{border-radius:50%;width:36px;height:36px;padding:0}.secondary{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-weight:650;padding:7px 12px;font-size:13px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.fields{background:#fff;border:1px solid #cbd9cc;border-radius:10px;padding:10px;margin-bottom:10px;display:grid;gap:7px}.fields label{font-size:12px;color:#435147;font-weight:650}.fields input,.fields select{width:100%;border:1px solid #c9d3ca;border-radius:6px;padding:7px;background:#fff;color:var(--ink);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf0e9;font-size:12px;color:#445349}td:first-child{font-weight:650}
+.record{display:grid;grid-template-columns:1fr 1.3fr;gap:0;font-size:13px}.record dt,.record dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.record dt{color:var(--muted)}.record dd{font-weight:650}
+.notice{background:#f9f0d3;border:1px solid #e4d198;border-radius:10px;padding:11px 13px;font-size:13px;color:#574619;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini{padding:13px;border:1px solid var(--line);border-radius:12px;background:#fbfcf9}.mini p{font-size:13px;color:var(--muted);margin:0}
+footer{font-size:12px;color:var(--muted);margin-top:16px}
+@media(max-width:780px){.split{grid-template-columns:1fr}.header,.wrap{padding-left:14px;padding-right:14px}.panel{padding:14px}.node{padding:8px;min-height:80px}.node.active{padding:7px}.node b{font-size:13px}.node small{font-size:11px}.cards{grid-template-columns:1fr}nav button{padding:8px 10px;font-size:12px}}
+@media print{nav,.phonefoot,.secondary{display:none}.split{display:block}.panel{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header><div class="header"><div class="brand"><div class="logo">ITC</div><div><b>Master Chef</b><small>Foodservice · Chat360 agency discussion</small></div></div><span class="tag">Proposed flow</span></div></header>
+<main class="wrap">
+<section class="intro"><div class="eyebrow">WhatsApp Business</div><h1>Outlet journey walkthrough</h1><p class="muted">Explore the proposed launch experience, test query paths and review the sales handover. All interactions are simulated.</p></section>
+<nav role="tablist" aria-label="Walkthrough sections">
+<button role="tab" aria-selected="true" data-tab="map">Journey map</button>
+<button role="tab" aria-selected="false" data-tab="demo">Chat demo</button>
+<button role="tab" aria-selected="false" data-tab="outbound">Outbound</button>
+<button role="tab" aria-selected="false" data-tab="handover">Handover &amp; costs</button>
+</nav>
+<section id="map" class="tabpage">
+<div class="split">
+<div class="panel"><div class="eyebrow">01 · Inbound</div><h2>Start with two essentials</h2><p class="muted">Give immediate brochure access and collect basic outlet details once.</p>
+<div class="flow-top">Outlet sends “Hi”<small>Official number, link or QR code</small></div>
+<div class="arrow">↓</div>
+<div class="flow-top">Welcome message<small>One menu with three actions</small></div>
+<div class="arrow">↓</div>
+<div class="branches" id="nodes">
+<button class="node active" data-detail="brochure"><b>Download brochure</b><small>Send the approved PDF</small></button>
+<button class="node" data-detail="profile"><b>Share details</b><small>Name, city, business type</small></button>
+<button class="node" data-detail="query"><b>Raise a query</b><small>Choose a category and action</small></button>
+</div>
+<div class="arrow">↓</div><div class="flow-bottom">Save details once · Route follow-up to city sales</div>
+<div id="detail" class="detail" aria-live="polite"></div>
+<div class="rule"></div><button class="primary" data-go="demo">Try the chat demo →</button>
+</div>
+<div class="panel"><div class="eyebrow">02 · Query categories</div><h2>Second-level choices</h2><p class="muted">Select a category in the demo to see the exact path.</p>
+<table><thead><tr><th>Category</th><th>Action</th></tr></thead><tbody>
+<tr><td>Samples</td><td>Express interest or contact ITC. No dispatch.</td></tr>
+<tr><td>Recipes &amp; menus</td><td>Receive approved material or contact ITC.</td></tr>
+<tr><td>Products</td><td>Download brochure or contact ITC.</td></tr>
+<tr><td>Reorder</td><td>Share product and quantity or contact ITC.</td></tr>
+</tbody></table>
+<div class="notice"><b>Follow-up acknowledgement</b><br>“Your query has been shared with our team. We will respond in 2–3 days.”<br><span class="muted">Proposed turnaround for ITC confirmation.</span></div>
+<p class="muted">No appointment slots, payments or confirmed orders in the initial journey.</p></div>
+</div></section>
+<section id="demo" class="tabpage" hidden>
+<div class="split">
+<div class="panel"><div class="controls"><div><div class="eyebrow">Interactive simulation</div><h2>WhatsApp chat</h2></div><button class="secondary" id="reset">Reset</button></div>
+<div class="phone"><div class="phonehead"><div class="avatar">MC</div><div><b>ITC Master Chef</b><small>Foodservice Business</small></div></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="phonefoot"><input id="chatInput" placeholder="Type Hi or MENU" aria-label="Chat input"><button id="send" aria-label="Send message">➤</button></div>
+</div></div>
+<div class="panel"><div class="eyebrow">Simulated backend</div><h2>What ITC receives</h2><p class="muted">Only demo data is held in this page. No messages are sent and no external systems are contacted.</p>
+<dl class="record" id="record"></dl><div class="rule"></div><h3>Journey events</h3><div id="events" class="muted"></div>
+<div class="notice">The brochure and recipe responses are placeholders for ITC-approved files. This demo does not distribute real files or create orders.</div>
+</div></div></section>
+<section id="outbound" class="tabpage" hidden>
+<div class="panel"><div class="eyebrow">03 · Outbound</div><h2>Segment before sending</h2><p class="muted">Confirm audience eligibility, permissions and content with ITC before launching any campaign.</p>
+<div class="flow-top">Eligible contacts in the lead database</div><div class="arrow">↓</div>
+<div class="branches">
+<div class="node"><b>Existing customers</b><small>Relevant launches, city announcements and menu ideas.</small></div>
+<div class="node"><b>Interested non-buyers</b><small>Follow up on interest, share the brochure and offer a sales conversation.</small></div>
+<div class="node"><b>Fresh / cold leads</b><small>Introduce Master Chef Foodservice and invite interest.</small></div>
+</div><div class="arrow">↓</div><div class="flow-bottom">Replies enter the inbound journey or reach city sales</div>
+<div class="rule"></div><p>Record campaign source and responses where available. Honour opt-outs and use approved templates where required.</p>
+</div></section>
+<section id="handover" class="tabpage" hidden>
+<div class="panel"><div class="eyebrow">04 · Sales handover</div><h2>Two options for follow-up</h2>
+<div class="flow-top">Query routed by city to ITC</div><div class="arrow">↓</div>
+<div class="cards"><div class="mini"><h3>Live agent</h3><p>Authorised ITC staff log into Chat360 and respond to the conversation.</p></div>
+<div class="mini"><h3>Lead report</h3><p>Chat360 exports contact, city, query and requested action for ITC follow-up.</p></div></div>
+<div class="arrow">↓</div><div class="flow-bottom">ITC owns follow-up · Confirm access and reporting frequency</div>
+</div>
+<div class="panel"><div class="eyebrow">Agency response</div><h2>Cost and implementation</h2>
+<div class="cards"><div class="mini"><h3>Shorter flow</h3><p>One welcome, one details form where supported, direct file delivery and one acknowledgement per enquiry.</p></div>
+<div class="mini"><h3>Quote requested</h3><p>Estimate 5,000 monthly users. Separate message categories, rates, allowances, provider fees and development costs.</p></div></div>
+<div class="notice">Compare the short flow with a step-by-step alternative. Actual costs depend on delivered messages, eligibility and provider pricing.</div>
+<p>Share a demo, implementation timeline and the costs of live-agent access versus lead reporting. Provide reporting for registrations, brochure requests, query types and city-wise follow-up.</p>
+</div></section>
+<footer>ITC Master Chef Foodservice · Proposed agency walkthrough · Demo only, with no live WhatsApp connection.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function tab(id){document.querySelectorAll('.tabpage').forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
+const details={
+ brochure:['Download brochure','Send the latest approved PDF when requested. Keep this option available without making registration a prerequisite.'],
+ profile:['Share outlet details','Collect name, city and business type together where the provider supports a form. Recognise returning contacts and ask only for missing information.'],
+ query:['Raise a query','Select samples, recipes and menus, products or reorder. Offer the relevant next action or contact ITC. Collect missing details before routing a follow-up request.']
+};
+function detail(id){document.querySelectorAll('.node[data-detail]').forEach(b=>b.classList.toggle('active',b.dataset.detail===id));$('detail').replaceChildren();let h=document.createElement('h3'),p=document.createElement('p');h.textContent=details[id][0];p.textContent=details[id][1];$('detail').append(h,p);}
+document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>detail(b.dataset.detail));detail('brochure');
+let profile={},events=[],step=null,category='',action='',pending=null;
+function scroll(){let c=$('chat');c.scrollTop=c.scrollHeight;}
+function bubble(s,out=false){let e=document.createElement('div');e.className='bubble'+(out?' out':'');e.textContent=s;$('chat').append(e);scroll();}
+function buttons(items,fn){let box=document.createElement('div');box.className='chatchoices';items.forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{box.remove();bubble(v,true);step=null;fn(v);};box.append(b);});$('chat').append(box);scroll();}
+function event(s){events.unshift(s);render();}
+function render(){let rows=[['Outlet name',profile.name||'Not captured'],['City',profile.city||'Not captured'],['Business type',profile.type||'Not captured'],['Latest action',profile.action||'None'],['Sales routing',profile.route||'Not assigned']];$('record').replaceChildren();rows.forEach(([k,v])=>{let a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;$('record').append(a,b);});$('events').replaceChildren();if(!events.length){$('events').textContent='No events yet.';return;}events.slice(0,7).forEach(v=>{let p=document.createElement('p');p.textContent='• '+v;p.style.margin='4px 0';$('events').append(p);});}
+function menu(){step=null;bubble('Welcome to ITC Master Chef Foodservice. How can we help your outlet today?');buttons(['Download brochure','Share outlet details','Raise a query'],v=>{if(v==='Download brochure')brochure();else if(v==='Share outlet details')form(null);else categories();});}
+function brochure(){profile.action='Brochure requested';event('Brochure request recorded');bubble('ITC Master Chef Foodservice brochure\n[Approved PDF document or link delivered here]');next();}
+function next(){buttons(['Main menu'],()=>menu());}
+function categories(){bubble('What is your query about?');buttons(['Samples','Recipes & menu ideas','Products','Reorder enquiry'],v=>{category=v;actions();});}
+function actions(){let options=category==='Samples'?['Express sample interest','Contact ITC']:category==='Recipes & menu ideas'?['Send available material','Contact ITC']:category==='Products'?['Download brochure','Contact ITC']:['Share reorder details','Contact ITC'];bubble('How can we help with '+category.toLowerCase()+'?');buttons(options,v=>{action=v;if(v==='Download brochure'){brochure();return;}if(v==='Send available material'){profile.action='Menu material requested';event('Approved material requested');bubble('[Approved recipe or menu material shared here]');next();return;}if(v==='Share reorder details'){collectQuery('Enter the product, quantity and units in one message. Example: fries, 5 cartons.');return;}if(category==='Samples'&&v==='Express sample interest'){collectQuery('Share the product of interest, if known. Type “skip” if unsure.');return;}collectQuery('Briefly describe your query in one message.');});}
+function collectQuery(prompt){bubble(prompt);step=v=>{pending={category,action,query:v};if(!profile.city||!profile.name){form(()=>handover());}else handover();};}
+function form(done){bubble('Please share your outlet details in one short form.');let f=document.createElement('form');f.className='fields';
+[['name','Outlet / contact name','Demo Café'],['city','City','Mumbai']].forEach(([k,l,val])=>{let lab=document.createElement('label'),i=document.createElement('input');lab.textContent=l;i.name=k;i.required=true;i.value=profile[k]||val;lab.append(i);f.append(lab);});
+let lab=document.createElement('label'),sel=document.createElement('select');sel.name='type';['Restaurant','QSR','Cloud kitchen','Hotel','Caterer','Other'].forEach(v=>{let o=document.createElement('option');o.textContent=v;sel.append(o);});lab.textContent='Business type';lab.append(sel);f.append(lab);
+let b=document.createElement('button');b.className='primary';b.textContent='Save details';f.append(b);f.onsubmit=e=>{e.preventDefault();let data=new FormData(f);profile.name=data.get('name');profile.city=data.get('city');profile.type=data.get('type');f.remove();event('Outlet profile saved');bubble('Outlet details saved.');if(done)done();else next();};$('chat').append(f);scroll();}
+function handover(){profile.action=pending.category+' · '+pending.action;profile.route=profile.city+' sales queue';event('Follow-up request routed to '+profile.route);bubble('Your query has been shared with our team. We will respond in 2–3 days.');pending=null;next();}
+function reset(){profile={};events=[];step=null;pending=null;category='';action='';$('chat').replaceChildren();render();menu();}
+function send(){let v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';bubble(v,true);if(/^(hi|hello|menu|start)$/i.test(v)){step=null;pending=null;menu();return;}if(step){let f=step;step=null;f(v);}else bubble('Please use one of the available options or type MENU.');}
+$('reset').onclick=reset;$('send').onclick=send;$('chatInput').onkeydown=e=>{if(e.key==='Enter')send();};reset();
+</script>
+</body></html>
